@@ -1,0 +1,22 @@
+# Execução (o container roda uma vez e termina):
+#   docker compose build
+#   docker compose run --rm download-faturas                   # execução normal
+#   docker compose run --rm download-faturas --checar-email    # mesmos argumentos do script
+#
+# Agendamento no servidor (crontab), ex.: todo dia às 07:00
+#   0 7 * * * cd /python_bf/api_energisa && docker compose run --rm download-faturas >> logs/cron.log 2>&1
+services:
+  download-faturas:
+    build: .
+    image: hiannyurt/energisa-download-faturas:latest
+    env_file: .env
+    environment:
+      FATURAS_DIR: /app/faturas
+      LOG_DIR: /app/logs
+      TZ: America/Cuiaba
+    # usuário dono das pastas logs/ e faturas/ no host (padrão 1001, o mesmo da imagem)
+    user: "${APP_UID:-1001}:${APP_GID:-1001}"
+    volumes:
+      - ./logs:/app/logs
+      - ./faturas:/app/faturas
+    restart: "no"

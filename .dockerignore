@@ -1,0 +1,5 @@
+# só baixar_faturas.py, email_uc.py e requirements.txt entram no build
+*
+!baixar_faturas.py
+!email_uc.py
+!requirements.txt

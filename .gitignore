@@ -1,0 +1,9 @@
+log/*.log
+.env
+faturas/*
+_pycache__
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.log
